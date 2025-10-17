@@ -1,8 +1,10 @@
 import { NavLink, Link } from 'react-router-dom';
 import { useState } from 'react';
+import { useUser } from "../context/userContext";
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false); // para menú móvil
+export default function NavBar({ onOpenLogin }) {
+  const [isOpen, setIsOpen] = useState(false);
+const { user, isAuthenticated, logout } = useUser();
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
@@ -102,6 +104,32 @@ export function Navbar() {
           >
             Contacto
           </NavLink>
+
+          {/* Usuario */}
+        <div className="flex items-center gap-3">
+          {isAuthenticated ? (
+            <>
+              <div className="text-right">
+                <p className="text-sm font-medium leading-4">{user.nombre}</p>
+                <p className="text-xs text-gray-500">{user.cargo}</p>
+              </div>
+
+              <button
+                onClick={logout}
+                className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                Cerrar sesión
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={onOpenLogin}
+              className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+              Iniciar sesión
+            </button>
+          )}
+        </div>
         </div>
       )}
     </nav>
